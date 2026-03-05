@@ -1,0 +1,40 @@
+.data
+digit_buf:
+.ascii "X\n"
+blast_msg:
+.ascii "Blastoff!\n"
+
+.text
+.entry main
+main:
+  movi r7, 5          # 10 bytes. Offset 0.
+  movi r6, 1          # 10 bytes. Offset 10.
+  movi r5, 48         # 10 bytes. Offset 20.
+  movi r4, digit_buf  # 10 bytes. Offset 30.
+
+loop:
+  jz r7, 35           # 6 bytes. Offset 40. Target: done (81). 81 - 46 = 35.
+
+  # Prepare digit
+  mov r2, r7          # 3 bytes. Offset 46.
+  add r2, r5          # 3 bytes. Offset 49.
+  store8 r2, r4       # 3 bytes. Offset 52.
+
+  # Syscall write
+  mov r0, r4          # 3 bytes. Offset 55.
+  movi r1, 2          # 10 bytes. Offset 58.
+  syscall 1           # 5 bytes. Offset 68.
+
+  # Decrement
+  sub r7, r6          # 3 bytes. Offset 73.
+  
+  jmp -41             # 5 bytes. Offset 76. Target: loop (40). 40 - 81 = -41.
+
+done:
+  movi r0, blast_msg  # 10 bytes. Offset 81.
+  movi r1, 10         # 10 bytes. Offset 91.
+  syscall 1           # 5 bytes. Offset 101.
+  
+  movi r0, 0          # 10 bytes. Offset 106.
+  syscall 2           # 5 bytes. Offset 116.
+  halt                # 1 byte. Offset 121.

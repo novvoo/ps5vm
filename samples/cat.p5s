@@ -1,0 +1,33 @@
+.data
+path:
+.ascii "/input.txt"
+
+.text
+main:
+movi r0, 64
+syscall 20
+mov r4, r0
+
+movi r0, path
+movi r1, 10
+movi r2, 0
+syscall 10
+mov r5, r0
+
+mov r0, r5
+mov r1, r4
+movi r2, 64
+syscall 11
+mov r3, r0
+
+mov r0, r4
+mov r1, r3
+syscall 1
+
+mov r0, r5
+syscall 13
+
+movi r0, 0
+syscall 2
+halt
+
